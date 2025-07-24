@@ -26,6 +26,22 @@
 - **📊 GitHub Integration**: 6 specialized modes for repository management
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
 
+## 📋 **CLAUDE.md Configuration Templates**
+
+Claude-Flow provides specialized **CLAUDE.md** templates for different project types and development patterns. These templates optimize AI coordination for specific use cases:
+
+| 🏷️ **Category** | 📊 **Templates** | 🎯 **Use Cases** |
+|-----------------|-----------------|-----------------|
+| **🚀 Project Types** | [Web Dev](CLAUDE-MD-Web-Development), [Mobile](CLAUDE-MD-Mobile-Development), [API](CLAUDE-MD-API-Development), [AI/ML](CLAUDE-MD-AI-ML-Projects) | Full-stack apps, mobile apps, APIs, ML projects |
+| **🧪 Methodologies** | [TDD](CLAUDE-MD-TDD), [Agile](CLAUDE-MD-Agile), [DDD](CLAUDE-MD-DDD), [CI/CD](CLAUDE-MD-CICD) | Test-driven, sprint-based, domain-focused development |
+| **🏗️ Architecture** | [Microservices](CLAUDE-MD-Microservices), [Serverless](CLAUDE-MD-Serverless), [Monolithic](CLAUDE-MD-Monolithic) | Distributed systems, cloud-native, traditional apps |
+| **🔧 Languages** | [JavaScript](CLAUDE-MD-JavaScript), [Python](CLAUDE-MD-Python), [TypeScript](CLAUDE-MD-TypeScript), [Java](CLAUDE-MD-Java) | Language-specific patterns and best practices |
+| **🏢 Team Size** | [Solo](CLAUDE-MD-Solo), [Small Team](CLAUDE-MD-Small-Team), [Enterprise](CLAUDE-MD-Enterprise) | Individual, startup, corporate development |
+
+> **💡 Quick Start**: `claude-flow templates apply web-development --output CLAUDE.md`
+
+**➡️ [Browse All Templates](CLAUDE-MD-Templates)** - Complete collection with usage guides
+
 ## 📚 **Documentation Navigation**
 
 ### 🚀 Getting Started
@@ -50,6 +66,13 @@
 - **[Development Patterns](Development-Patterns)** - Best practices and examples
 - **[API Reference](API-Reference)** - Complete API documentation
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+
+### 📋 Configuration Templates
+- **[CLAUDE.md Templates](CLAUDE-MD-Templates)** - Project-specific configuration templates
+- **[Web Development](CLAUDE-MD-Web-Development)** - Full-stack web application template
+- **[TDD Template](CLAUDE-MD-TDD)** - Test-driven development configuration
+- **[API Development](CLAUDE-MD-API-Development)** - RESTful API project template
+- **[Mobile Development](CLAUDE-MD-Mobile-Development)** - Native and hybrid mobile apps
 
 ### 🤝 Community
 - **[Contributing](Contributing)** - How to contribute to Claude-Flow
