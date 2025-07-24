@@ -1,1 +1,81 @@
-Welcome to the claude-flow wiki!
+# 🌊 Claude-Flow v2.0.0 Alpha Wiki
+
+<div align="center">
+
+[![🌟 Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-flow)
+[![📦 Alpha Release](https://img.shields.io/npm/v/claude-flow/alpha?style=for-the-badge&logo=npm&color=orange&label=v2.0.0-alpha.53)](https://www.npmjs.com/package/claude-flow/v/alpha)
+[![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-Optimized-green?style=for-the-badge&logo=anthropic)](https://github.com/ruvnet/claude-flow)
+[![🏛️ Agentics Foundation](https://img.shields.io/badge/Agentics-Foundation-crimson?style=for-the-badge&logo=openai)](https://discord.agentics.org)
+
+</div>
+
+---
+
+## 🌟 **Welcome to Claude-Flow**
+
+**Claude-Flow v2 Alpha** is an enterprise-grade AI orchestration platform that revolutionizes how developers build with AI. By combining **hive-mind swarm intelligence**, **neural pattern recognition**, and **87 advanced MCP tools**, Claude-Flow enables unprecedented AI-powered development workflows.
+
+### 🎯 **Key Features**
+
+- **🐝 Hive-Mind Intelligence**: Queen-led AI coordination with specialized worker agents
+- **🧠 Neural Networks**: 27+ cognitive models with WASM SIMD acceleration
+- **🔧 87 MCP Tools**: Comprehensive toolkit for swarm orchestration, memory, and automation
+- **🔄 Dynamic Agent Architecture (DAA)**: Self-organizing agents with fault tolerance
+- **💾 SQLite Memory System**: Persistent `.swarm/memory.db` with 12 specialized tables
+- **🪝 Advanced Hooks System**: Automated workflows with pre/post operation hooks
+- **📊 GitHub Integration**: 6 specialized modes for repository management
+- **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
+
+## 📚 **Documentation Navigation**
+
+### 🚀 Getting Started
+- **[Installation Guide](Installation-Guide)** - Complete setup instructions
+- **[Quick Start](Quick-Start)** - Get up and running in minutes
+- **[Windows Installation](Windows-Installation)** - Windows-specific setup
+
+### 🧠 Core Concepts
+- **[Hive-Mind Intelligence](Hive-Mind-Intelligence)** - Understanding AI coordination
+- **[Agent Types](Agent-Types)** - Specialized AI agents and their roles
+- **[Memory System](Memory-System)** - SQLite-based persistent memory
+- **[Hooks System](Hooks-System)** - Automated workflow orchestration
+
+### ⚡ Advanced Features
+- **[Neural Networks](Neural-Networks)** - AI pattern recognition and learning
+- **[MCP Tools](MCP-Tools)** - Complete tool reference (87 tools)
+- **[GitHub Integration](GitHub-Integration)** - Repository management automation
+- **[Workflow Orchestration](Workflow-Orchestration)** - Complex task coordination
+
+### 🛠️ Development
+- **[SPARC Methodology](SPARC-Methodology)** - Test-driven development patterns
+- **[Development Patterns](Development-Patterns)** - Best practices and examples
+- **[API Reference](API-Reference)** - Complete API documentation
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+
+### 🤝 Community
+- **[Contributing](Contributing)** - How to contribute to Claude-Flow
+- **[Examples](Examples)** - Real-world usage examples
+- **[FAQ](FAQ)** - Frequently asked questions
+
+---
+
+## 🚀 **Quick Commands**
+
+```bash
+# Install Claude-Flow Alpha
+npm install -g claude-flow@alpha
+
+# Initialize Hive-Mind Swarm
+claude-flow hive init --topology mesh --agents 5
+
+# Run SPARC Development Mode
+claude-flow sparc run dev "build user authentication"
+
+# Execute with full orchestration
+claude-flow orchestrate "create REST API with tests" --agents 8 --parallel
+```
+
+---
+
+> 🔥 **Revolutionary AI Coordination**: Build faster, smarter, and more efficiently with AI-powered development orchestration
+
+**Latest Version**: v2.0.0-alpha.53 | **License**: MIT | **Node.js**: 18+ Required
