@@ -51,7 +51,8 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 
 ### 🧠 Core Concepts
 - **[Hive-Mind Intelligence](Hive-Mind-Intelligence)** - Understanding AI coordination
-- **[Agent Types](Agent-Types)** - Specialized AI agents and their roles
+- **[Agent System Overview](Agent-System-Overview)** - Complete 64-agent system reference
+- **[Agent Usage Guide](Agent-Usage-Guide)** - Practical usage patterns and examples
 - **[Memory System](Memory-System)** - SQLite-based persistent memory
 - **[Hooks System](Hooks-System)** - Automated workflow orchestration
 
