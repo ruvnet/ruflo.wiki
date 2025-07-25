@@ -3,7 +3,7 @@
 <div align="center">
 
 [![🌟 Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-flow)
-[![📦 Alpha Release](https://img.shields.io/npm/v/claude-flow/alpha?style=for-the-badge&logo=npm&color=orange&label=v2.0.0-alpha.53)](https://www.npmjs.com/package/claude-flow/v/alpha)
+[![📦 Alpha Release](https://img.shields.io/npm/v/claude-flow/alpha?style=for-the-badge&logo=npm&color=orange&label=v2.0.0-alpha.73)](https://www.npmjs.com/package/claude-flow/v/alpha)
 [![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-Optimized-green?style=for-the-badge&logo=anthropic)](https://github.com/ruvnet/claude-flow)
 [![🏛️ Agentics Foundation](https://img.shields.io/badge/Agentics-Foundation-crimson?style=for-the-badge&logo=openai)](https://discord.agentics.org)
 
@@ -34,6 +34,7 @@ Claude-Flow Alpha.73 includes a comprehensive agent system with **64 specialized
 ### 📚 **Agent Documentation**
 - **[Agent System Overview](Agent-System-Overview)** - Complete catalog of all 64 agents with descriptions
 - **[Agent Usage Guide](Agent-Usage-Guide)** - Practical examples and concurrent usage patterns
+- **[Agent Categories](Agent-Categories)** - Detailed breakdown of all 16 categories
 
 ### 🎯 **Featured Agent Categories**
 - **Core Development** (5): coder, planner, researcher, reviewer, tester
@@ -133,4 +134,4 @@ claude-flow orchestrate "create REST API with tests" --agents 8 --parallel
 
 > 🔥 **Revolutionary AI Coordination**: Build faster, smarter, and more efficiently with AI-powered development orchestration
 
-**Latest Version**: v2.0.0-alpha.53 | **License**: MIT | **Node.js**: 18+ Required
+**Latest Version**: v2.0.0-alpha.73 | **License**: MIT | **Node.js**: 18+ Required
