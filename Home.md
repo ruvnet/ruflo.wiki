@@ -17,14 +17,45 @@
 
 ### 🎯 **Key Features**
 
+- **🤖 64 Specialized AI Agents**: Complete agent ecosystem across 16 categories
 - **🐝 Hive-Mind Intelligence**: Queen-led AI coordination with specialized worker agents
 - **🧠 Neural Networks**: 27+ cognitive models with WASM SIMD acceleration
 - **🔧 87 MCP Tools**: Comprehensive toolkit for swarm orchestration, memory, and automation
 - **🔄 Dynamic Agent Architecture (DAA)**: Self-organizing agents with fault tolerance
 - **💾 SQLite Memory System**: Persistent `.swarm/memory.db` with 12 specialized tables
 - **🪝 Advanced Hooks System**: Automated workflows with pre/post operation hooks
-- **📊 GitHub Integration**: 6 specialized modes for repository management
+- **📊 GitHub Integration**: 13 specialized agents for repository management
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
+
+## 🤖 **Complete Agent System (64 Specialized Agents)**
+
+Claude-Flow Alpha.73 includes a comprehensive agent system with **64 specialized AI agents** across **16 categories**, providing unparalleled development capabilities:
+
+### 📚 **Agent Documentation**
+- **[Agent System Overview](Agent-System-Overview)** - Complete catalog of all 64 agents with descriptions
+- **[Agent Usage Guide](Agent-Usage-Guide)** - Practical examples and concurrent usage patterns
+
+### 🎯 **Featured Agent Categories**
+- **Core Development** (5): coder, planner, researcher, reviewer, tester
+- **Swarm Coordination** (3): hierarchical, mesh, adaptive coordinators
+- **Consensus Systems** (7): Byzantine, Raft, Gossip, CRDT protocols
+- **GitHub Integration** (13): PR management, code review, release automation
+- **Performance Optimization** (6): monitoring, load balancing, topology optimization
+- **[View All 16 Categories →](Agent-System-Overview)**
+
+### ⚡ **Quick Agent Examples**
+```bash
+# Initialize with complete agent system
+npx claude-flow@alpha init
+
+# Deploy multi-agent swarm
+claude-flow swarm "Build REST API with authentication" --agents 8
+
+# Concurrent agent deployment
+Task("System architecture", "...", "system-architect")
+Task("Backend development", "...", "backend-dev")
+Task("Test creation", "...", "tester")
+```
 
 ## 📋 **CLAUDE.md Configuration Templates**
 
