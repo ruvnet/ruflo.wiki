@@ -2,348 +2,299 @@
 
 ## 🎯 **Quick Start**
 
-This guide provides practical examples and usage patterns for Claude-Flow's 64-agent system.
+This guide provides practical examples and usage patterns for Claude-Flow's agent system.
 
 ## 📋 **Basic Agent Commands**
 
-### **Single Agent Usage**
+### **Core Agent Management Commands**
 ```bash
-# Basic agent invocation
-claude-flow agent use <agent-name> "<task-description>"
+# Spawn a new agent
+claude-flow agent spawn --type <agent-type> --name "<agent-name>"
 
-# Examples
-claude-flow agent use coder "implement user authentication with JWT"
-claude-flow agent use reviewer "review security vulnerabilities in auth module"
-claude-flow agent use tester "create unit tests for payment processing"
+# List all active agents
+claude-flow agent list
+
+# Get detailed information about an agent
+claude-flow agent info <agent-id>
+
+# Terminate an agent
+claude-flow agent terminate <agent-id>
+
+# View agent hierarchy
+claude-flow agent hierarchy
+
+# View the agent ecosystem
+claude-flow agent ecosystem
 ```
 
-### **Multi-Agent Coordination**
-```bash
-# Deploy multiple agents concurrently
-claude-flow swarm "<objective>" --agents agent1,agent2,agent3
+### **Valid Agent Types**
+- `coordinator` - Coordination and orchestration
+- `researcher` - Information gathering and analysis
+- `coder` - Code implementation
+- `analyst` - Data analysis and insights
+- `architect` - System design and architecture
+- `tester` - Testing and quality assurance
+- `reviewer` - Code review and validation
+- `optimizer` - Performance optimization
 
-# Example: Full-stack development
-claude-flow swarm "build e-commerce platform" --agents system-architect,backend-dev,mobile-dev,tester,reviewer
+### **Command Options**
+- `--type <type>` - Specify agent type (required for spawn)
+- `--name <name>` - Custom agent name
+- `--verbose` - Show detailed output
+- `--json` - Output in JSON format
+- `--help` - Show help for any command
+
+### **Example Usage**
+```bash
+# Spawn a research agent
+claude-flow agent spawn --type researcher --name "Market Research Bot"
+
+# Spawn a coding agent
+claude-flow agent spawn --type coder --name "Feature Developer"
+
+# List all agents in JSON format
+claude-flow agent list --json
+
+# Get verbose info about a specific agent
+claude-flow agent info agent-123 --verbose
+
+# Terminate an agent
+claude-flow agent terminate agent-456
+
+# View the agent hierarchy
+claude-flow agent hierarchy
+
+# View the complete ecosystem
+claude-flow agent ecosystem
 ```
 
-## 🏗️ **Agent Categories & Usage**
+## 🏗️ **Agent Types & Their Roles**
 
-### **1. Core Development Agents**
-
-#### **Essential Development Workflow**
+### **1. Coordinator**
+**Role**: Orchestrates work between multiple agents and manages workflows
 ```bash
-# Research → Plan → Code → Test → Review
-Task("Research market requirements", "analyze competitor APIs and user needs", "researcher")
-Task("Plan system architecture", "design scalable microservices architecture", "planner")
-Task("Implement core features", "build user management and payment systems", "coder")
-Task("Create comprehensive tests", "unit and integration tests with 90% coverage", "tester")
-Task("Review code quality", "security audit and performance optimization", "reviewer")
+claude-flow agent spawn --type coordinator --name "Project Orchestrator"
 ```
+**Best for**: 
+- Managing multi-agent workflows
+- Coordinating complex projects
+- Task distribution and monitoring
 
-#### **Individual Agent Usage**
+### **2. Researcher**
+**Role**: Gathers information, analyzes requirements, and provides insights
 ```bash
-# Researcher - Information gathering
-claude-flow agent use researcher "analyze modern authentication patterns and security best practices"
-
-# Planner - Strategic planning  
-claude-flow agent use planner "create development roadmap for multi-tenant SaaS application"
-
-# Coder - Implementation
-claude-flow agent use coder "implement RESTful API with Express.js and PostgreSQL"
-
-# Tester - Testing
-claude-flow agent use tester "create Jest unit tests for user service with mocking"
-
-# Reviewer - Code review
-claude-flow agent use reviewer "security audit of authentication middleware and JWT handling"
+claude-flow agent spawn --type researcher --name "Requirements Analyst"
 ```
+**Best for**:
+- Market research and analysis
+- Technical documentation review
+- Best practices identification
 
-### **2. Swarm Coordination Agents**
-
-#### **Hierarchical Coordination**
-Best for: Large projects, clear structure, centralized control
+### **3. Coder**
+**Role**: Implements features and writes production code
 ```bash
-# Initialize hierarchical swarm
-claude-flow hive-mind spawn "enterprise CRM system" --coordinator hierarchical-coordinator
-
-# Usage pattern
-Task("Coordinate development phases", "manage 10+ developers across 5 teams", "hierarchical-coordinator")
-Task("Implement user module", "authentication, profiles, permissions", "backend-dev")
-Task("Implement sales module", "leads, opportunities, pipeline", "backend-dev")
-Task("Mobile app development", "iOS and Android native apps", "mobile-dev")
+claude-flow agent spawn --type coder --name "Backend Developer"
 ```
+**Best for**:
+- Feature implementation
+- Bug fixes
+- Code refactoring
 
-#### **Mesh Network Coordination**
-Best for: High availability, fault tolerance, distributed teams
+### **4. Analyst**
+**Role**: Analyzes data, patterns, and provides insights
 ```bash
-# Initialize mesh network
-claude-flow hive-mind spawn "distributed payment system" --coordinator mesh-coordinator
-
-# Usage pattern
-Task("Peer-to-peer coordination", "fault-tolerant payment processing", "mesh-coordinator")
-Task("Payment gateway integration", "Stripe, PayPal, Square APIs", "backend-dev")
-Task("Fraud detection service", "ML-based transaction analysis", "ml-developer")
-Task("Real-time monitoring", "transaction health and performance", "performance-monitor")
+claude-flow agent spawn --type analyst --name "Data Analyzer"
 ```
+**Best for**:
+- Performance analysis
+- Data pattern recognition
+- Metrics evaluation
 
-#### **Adaptive Coordination**
-Best for: Dynamic workloads, optimization-focused projects
+### **5. Architect**
+**Role**: Designs system architecture and technical solutions
 ```bash
-# Initialize adaptive swarm
-claude-flow hive-mind spawn "AI-powered analytics platform" --coordinator adaptive-coordinator
-
-# Usage pattern
-Task("Dynamic resource allocation", "optimize based on real-time workload", "adaptive-coordinator")
-Task("ML model training", "user behavior prediction models", "ml-developer")
-Task("API optimization", "auto-scaling REST endpoints", "backend-dev")
-Task("Performance tuning", "database and caching optimization", "performance-monitor")
+claude-flow agent spawn --type architect --name "System Designer"
 ```
+**Best for**:
+- System design
+- Architecture planning
+- Technical decision making
 
-### **3. Consensus & Distributed Systems**
-
-#### **Byzantine Fault Tolerance**
-Best for: Critical systems, security-focused applications
+### **6. Tester**
+**Role**: Creates and executes tests to ensure quality
 ```bash
-# Deploy Byzantine consensus for financial system
-Task("Byzantine fault tolerance", "handle up to 33% malicious nodes", "byzantine-coordinator")
-Task("Secure transaction processing", "cryptographic validation", "security-manager")
-Task("Performance monitoring", "consensus latency and throughput", "performance-benchmarker")
+claude-flow agent spawn --type tester --name "QA Engineer"
 ```
+**Best for**:
+- Unit test creation
+- Integration testing
+- Test automation
 
-#### **Raft Consensus**
-Best for: Distributed databases, leader election scenarios
+### **7. Reviewer**
+**Role**: Reviews code for quality, security, and best practices
 ```bash
-# Deploy Raft for distributed database
-Task("Leader election coordination", "manage database cluster leadership", "raft-manager")
-Task("Log replication", "ensure data consistency across nodes", "crdt-synchronizer")
-Task("Quorum management", "dynamic membership and voting", "quorum-manager")
+claude-flow agent spawn --type reviewer --name "Code Reviewer"
 ```
+**Best for**:
+- Code quality assessment
+- Security reviews
+- Best practices enforcement
 
-### **4. GitHub & Repository Management**
-
-#### **Complete GitHub Workflow**
+### **8. Optimizer**
+**Role**: Optimizes performance and efficiency
 ```bash
-# Full GitHub automation swarm
-Task("PR lifecycle management", "automated reviews and merging", "pr-manager")
-Task("Intelligent code review", "multi-agent analysis and feedback", "code-review-swarm")
-Task("Issue coordination", "automated triage and assignment", "issue-tracker")
-Task("Release orchestration", "coordinated multi-package releases", "release-manager")
-Task("CI/CD automation", "optimized GitHub Actions workflows", "workflow-automation")
+claude-flow agent spawn --type optimizer --name "Performance Optimizer"
 ```
-
-#### **Multi-Repository Management**
-```bash
-# Cross-repository coordination
-Task("Multi-repo synchronization", "coordinate changes across 10+ repos", "multi-repo-swarm")
-Task("Repository architecture", "optimize structure and dependencies", "repo-architect")
-Task("Sync coordination", "maintain version alignment", "sync-coordinator")
-```
-
-### **5. SPARC Methodology Workflow**
-
-#### **Complete TDD Workflow**
-```bash
-# Full SPARC TDD implementation
-Task("Requirements specification", "define user stories and acceptance criteria", "specification")
-Task("Algorithm design", "create pseudocode for business logic", "pseudocode")
-Task("System architecture", "design scalable component structure", "architecture")
-Task("TDD implementation", "red-green-refactor cycle", "sparc-coder")
-Task("Mock-driven testing", "London School TDD approach", "tdd-london-swarm")
-Task("Iterative refinement", "continuous improvement and optimization", "refinement")
-Task("Production validation", "end-to-end testing with real systems", "production-validator")
-```
-
-### **6. Performance & Optimization**
-
-#### **Performance Optimization Swarm**
-```bash
-# Complete performance optimization
-Task("Load balancing", "work-stealing algorithms for task distribution", "load-balancer")
-Task("Real-time monitoring", "system metrics and bottleneck detection", "performance-monitor")
-Task("Topology optimization", "dynamic swarm reconfiguration", "topology-optimizer")
-Task("Resource allocation", "ML-powered predictive scaling", "resource-allocator")
-Task("Automated benchmarking", "continuous performance validation", "benchmark-suite")
-```
+**Best for**:
+- Performance tuning
+- Resource optimization
+- Efficiency improvements
 
 ## 🎯 **Common Usage Patterns**
 
-### **1. Web Application Development**
+### **1. Development Team Setup**
 ```bash
-# Full-stack web development swarm
-claude-flow swarm "modern web application" \
-  --agents system-architect,backend-dev,frontend-dev,api-docs,tester,reviewer,cicd-engineer,production-validator \
-  --topology hierarchical \
-  --max-agents 8
+# Create a complete development team
+claude-flow agent spawn --type architect --name "Lead Architect"
+claude-flow agent spawn --type coder --name "Senior Developer"
+claude-flow agent spawn --type tester --name "QA Lead"
+claude-flow agent spawn --type reviewer --name "Code Quality Expert"
 ```
 
-### **2. Microservices Architecture**
+### **2. Research and Analysis Team**
 ```bash
-# Microservices development and deployment
-claude-flow swarm "microservices platform" \
-  --agents system-architect,backend-dev,api-docs,security-manager,performance-monitor,cicd-engineer \
-  --topology mesh \
-  --distributed
+# Create analysis team
+claude-flow agent spawn --type researcher --name "Market Researcher"
+claude-flow agent spawn --type analyst --name "Data Analyst"
+claude-flow agent spawn --type architect --name "Solution Architect"
 ```
 
-### **3. Mobile App Development**
+### **3. Optimization Squad**
 ```bash
-# Cross-platform mobile development
-claude-flow swarm "mobile application" \
-  --agents mobile-dev,backend-dev,api-docs,tester,reviewer,performance-monitor \
-  --topology adaptive
+# Performance optimization team
+claude-flow agent spawn --type analyst --name "Performance Analyst"
+claude-flow agent spawn --type optimizer --name "Code Optimizer"
+claude-flow agent spawn --type reviewer --name "Optimization Reviewer"
 ```
 
-### **4. AI/ML Project**
+## ⚡ **Advanced Usage**
+
+### **Working with Agent Hierarchies**
 ```bash
-# Machine learning project
-claude-flow swarm "ML prediction system" \
-  --agents ml-developer,backend-dev,data-ml-model,performance-monitor,production-validator \
-  --topology hierarchical
+# View the current hierarchy
+claude-flow agent hierarchy
+
+# Agents can be organized in hierarchical structures where:
+# - Coordinators manage other agents
+# - Agents report to coordinators
+# - Work flows through the hierarchy
 ```
 
-### **5. DevOps & Infrastructure**
+### **Agent Ecosystem Management**
 ```bash
-# Infrastructure automation
-claude-flow swarm "CI/CD infrastructure" \
-  --agents cicd-engineer,ops-cicd-github,security-manager,performance-monitor,workflow-automation \
-  --topology mesh
+# View the complete ecosystem
+claude-flow agent ecosystem
+
+# The ecosystem shows:
+# - All active agents
+# - Their relationships
+# - Current workloads
+# - Performance metrics
 ```
 
-## ⚡ **Advanced Usage Patterns**
-
-### **1. Hive-Mind Intelligence**
+### **Batch Operations**
 ```bash
-# Collective intelligence coordination
-Task("Shared knowledge management", "aggregate insights from all agents", "collective-intelligence-coordinator")
-Task("Consensus decision making", "vote on architectural decisions", "consensus-builder")
-Task("Distributed memory sync", "share context across swarm", "swarm-memory-manager")
+# List all agents and filter by type
+claude-flow agent list --json | jq '.[] | select(.type == "coder")'
+
+# Get info for multiple agents
+for agent in $(claude-flow agent list --json | jq -r '.[].id'); do
+  claude-flow agent info $agent
+done
 ```
 
-### **2. Dynamic Agent Spawning**
+## 📊 **Best Practices**
+
+### **Agent Naming Conventions**
+- Use descriptive names that indicate the agent's purpose
+- Include the project or feature name when relevant
+- Examples: "Auth-Feature-Developer", "API-Performance-Optimizer"
+
+### **Agent Lifecycle Management**
+1. **Spawn** agents at the start of a project or feature
+2. **Monitor** their work using `info` and `list` commands
+3. **Coordinate** work through coordinators for complex tasks
+4. **Terminate** agents when their work is complete
+
+### **Optimal Team Composition**
+- **Small Features**: 1 coder, 1 tester, 1 reviewer
+- **Medium Projects**: 1 coordinator, 2-3 coders, 1 architect, 1-2 testers, 1 reviewer
+- **Large Projects**: Multiple coordinators, 5+ coders, 2+ architects, 3+ testers, 2+ reviewers
+
+### **Performance Tips**
+- Don't spawn too many agents at once (start with 3-5)
+- Use coordinators for teams larger than 5 agents
+- Terminate idle agents to free resources
+- Monitor agent performance with `--verbose` flag
+
+## 🔧 **Troubleshooting**
+
+### **Common Issues**
 ```bash
-# Intelligent agent selection based on workload
-claude-flow hive-mind spawn "adaptive project management" \
-  --agents adaptive-coordinator,smart-agent,task-orchestrator \
-  --auto-scale \
-  --quality-threshold 0.9
+# Agent not responding
+claude-flow agent info <agent-id> --verbose
+
+# Too many agents active
+claude-flow agent list
+# Then terminate unnecessary agents
+
+# Need to restart an agent
+claude-flow agent terminate <agent-id>
+claude-flow agent spawn --type <type> --name "<name>"
 ```
 
-### **3. Multi-Phase Development**
+### **Debug Commands**
 ```bash
-# Phase 1: Planning and Architecture
-Task("System specification", "define requirements and constraints", "specification")
-Task("Architecture design", "create system blueprints", "architecture")
-Task("Project planning", "break down tasks and timelines", "planner")
+# Get detailed agent status
+claude-flow agent info <agent-id> --verbose --json
 
-# Phase 2: Implementation
-Task("Core development", "implement business logic", "coder")
-Task("API development", "create RESTful endpoints", "backend-dev")
-Task("Frontend development", "build user interfaces", "mobile-dev")
+# View system-wide agent metrics
+claude-flow agent ecosystem --verbose
 
-# Phase 3: Testing and Validation
-Task("Unit testing", "TDD with mocks and stubs", "tdd-london-swarm")
-Task("Integration testing", "real system validation", "production-validator")
-Task("Performance testing", "load and stress testing", "benchmark-suite")
-
-# Phase 4: Deployment and Monitoring
-Task("CI/CD setup", "automated deployment pipelines", "cicd-engineer")
-Task("Performance monitoring", "real-time system metrics", "performance-monitor")
-Task("Security audit", "vulnerability assessment", "security-manager")
+# Check agent hierarchy for bottlenecks
+claude-flow agent hierarchy --verbose
 ```
 
-## 🔧 **Configuration Examples**
+## 🔗 **Integration with Other Claude-Flow Features**
 
-### **Agent-Specific Configuration**
-```yaml
-# Example: Custom coder agent configuration
----
-name: custom-coder
-type: developer
-color: "#2196F3"
-description: Full-stack developer with React and Node.js expertise
-capabilities:
-  - react_development
-  - nodejs_api
-  - database_design
-  - aws_deployment
-priority: high
-hooks:
-  pre: |
-    echo "🚀 Starting full-stack development"
-    npm install --if-present
-  post: |
-    echo "✅ Development complete"
-    npm test --if-present
----
-```
-
-### **Swarm Configuration**
-```json
-{
-  "swarm": {
-    "name": "enterprise-development",
-    "topology": "hierarchical",
-    "max_agents": 12,
-    "coordination_strategy": "queen-led",
-    "agents": [
-      "system-architect",
-      "backend-dev",
-      "mobile-dev", 
-      "security-manager",
-      "performance-monitor",
-      "tester",
-      "reviewer",
-      "cicd-engineer"
-    ]
-  }
-}
-```
-
-## 📊 **Performance Optimization**
-
-### **Agent Selection Guidelines**
-- **Critical Path**: 3-5 agents maximum
-- **Complex Features**: 5-8 agents with coordination
-- **Large Projects**: 8+ agents with proper hierarchy
-- **Real-time Systems**: Mesh topology for fault tolerance
-
-### **Memory Management**
+### **With Swarm Mode**
 ```bash
-# Efficient memory coordination
-Task("Cross-agent memory", "shared state management", "memory-coordinator")
-Task("Distributed memory", "swarm-wide context sharing", "swarm-memory-manager")
-Task("Collective intelligence", "aggregated decision making", "collective-intelligence-coordinator")
+# Agents can be part of swarms
+claude-flow swarm init --topology hierarchical
+# Then spawn agents that work within the swarm
 ```
 
-### **Concurrent Execution**
+### **With SPARC Methodology**
 ```bash
-# Always batch operations in single messages
-[Single Message]:
-  - Task("Backend API", "implement user management", "backend-dev")
-  - Task("Mobile UI", "create user interface", "mobile-dev")  
-  - Task("Database", "design user schema", "coder")
-  - Task("Tests", "create test suites", "tester")
-  - Task("Documentation", "API documentation", "api-docs")
+# Use specific agents for SPARC phases
+claude-flow agent spawn --type architect --name "SPARC Architect"
+claude-flow agent spawn --type coder --name "SPARC TDD Developer"
 ```
 
-## 🎯 **Best Practices**
+### **With Task Orchestration**
+```bash
+# Spawn agents for specific tasks
+claude-flow agent spawn --type coordinator --name "Task Orchestrator"
+claude-flow task create "Build feature X" --assign "Task Orchestrator"
+```
 
-1. **Start with core agents** for basic functionality
-2. **Add coordination agents** for complex workflows
-3. **Use specialized agents** for domain-specific tasks
-4. **Monitor performance** with dedicated monitoring agents
-5. **Validate production readiness** before deployment
-6. **Leverage concurrent execution** for maximum performance
-7. **Apply appropriate topology** based on project requirements
+## 📚 **Related Documentation**
 
-## 🔗 **Related Documentation**
-
-- **[Agent System Overview](Agent-System-Overview)** - Complete agent reference
-- **[Hive-Mind Intelligence](Hive-Mind-Intelligence)** - Collective intelligence patterns
-- **[SPARC Methodology](SPARC-Methodology)** - Test-driven development
-- **[Performance Optimization](Performance-Optimization)** - System optimization
-- **[GitHub Integration](GitHub-Integration)** - Repository automation
+- **[Agent System Overview](Agent-System-Overview)** - Detailed agent architecture
+- **[Swarm Coordination](Swarm-Coordination)** - Multi-agent coordination
+- **[SPARC Methodology](SPARC-Methodology)** - Test-driven development with agents
+- **[Performance Optimization](Performance-Optimization)** - Optimizing agent performance
 
 ---
 
-> 🚀 **Master Agent Coordination**: Use this guide to harness the full power of Claude-Flow's 64-agent ecosystem for enterprise-grade development workflows.
+> 🚀 **Pro Tip**: Start simple with 2-3 agents and scale up as needed. Use coordinators for teams larger than 5 agents to maintain efficiency.
