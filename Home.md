@@ -25,6 +25,7 @@
 - **💾 SQLite Memory System**: Persistent `.swarm/memory.db` with 12 specialized tables
 - **🪝 Advanced Hooks System**: Automated workflows with pre/post operation hooks
 - **📊 GitHub Integration**: 13 specialized agents for repository management
+- **🎉 NEW: GitHub-Enhanced Init**: Automatic GitHub releases for all checkpoints
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
 
 ## 🤖 **Complete Agent System (64 Specialized Agents)**
@@ -92,6 +93,7 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Neural Networks](Neural-Networks)** - AI pattern recognition and learning
 - **[MCP Tools](MCP-Tools)** - Complete tool reference (87 tools)
 - **[GitHub Integration](GitHub-Integration)** - Repository management automation
+- **[GitHub Hooks (NEW!)](GitHub-Hooks)** - Automatic checkpoint releases & team collaboration
 - **[Workflow Orchestration](Workflow-Orchestration)** - Complex task coordination
 
 ### 🛠️ Development
@@ -119,6 +121,12 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 ```bash
 # Install Claude-Flow Alpha
 npm install -g claude-flow@alpha
+
+# Standard Init (Local Git checkpoints)
+claude-flow init
+
+# GitHub-Enhanced Init (NEW! GitHub releases for checkpoints)
+claude-flow github init
 
 # Initialize Hive-Mind Swarm
 claude-flow hive init --topology mesh --agents 5

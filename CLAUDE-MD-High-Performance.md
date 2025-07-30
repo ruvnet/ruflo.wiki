@@ -58,7 +58,7 @@ Task(`You are the Performance Engineer agent.
 MANDATORY COORDINATION:
 1. START: npx claude-flow@alpha hooks pre-task --description "Profiling application performance"
 2. PROFILE: Run comprehensive profiling tools
-3. STORE: npx claude-flow@alpha hooks notification --message "Profile results: [metrics]"
+3. STORE: npx claude-flow@alpha hooks notify --message "Profile results: [metrics]"
 4. ANALYZE: Identify bottlenecks and hotspots
 
 TASKS:

@@ -61,7 +61,7 @@ Task(`You are the Security Auditor agent in a security assessment swarm.
 MANDATORY COORDINATION:
 1. START: npx claude-flow@alpha hooks pre-task --description "Security vulnerability assessment"
 2. DURING: After EVERY scan, run npx claude-flow@alpha hooks post-edit --file "scan_results.json" --memory-key "security/vulnerabilities"
-3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notification --message "[vulnerability found]"
+3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notify --message "[vulnerability found]"
 4. END: npx claude-flow@alpha hooks post-task --task-id "security-audit" --analyze-performance true
 
 Your specific tasks:
@@ -82,7 +82,7 @@ Task(`You are the Penetration Tester agent in a security assessment swarm.
 MANDATORY COORDINATION:
 1. START: npx claude-flow@alpha hooks pre-task --description "Penetration testing execution"
 2. DURING: After EVERY test, run npx claude-flow@alpha hooks post-edit --file "pentest_log.json" --memory-key "security/penetration"
-3. MEMORY: Store ALL exploits using npx claude-flow@alpha hooks notification --message "[exploit attempt]"
+3. MEMORY: Store ALL exploits using npx claude-flow@alpha hooks notify --message "[exploit attempt]"
 4. END: npx claude-flow@alpha hooks post-task --task-id "pentest" --analyze-performance true
 
 Your specific tasks:

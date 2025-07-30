@@ -103,7 +103,7 @@
 ```bash
 # Global edge deployment coordination
 npx claude-flow@alpha hooks pre-task --description "Deploying edge functions across 450+ locations"
-npx claude-flow@alpha hooks notification --message "Edge deployment: [regions], Functions: [count], Latency target: <50ms globally"
+npx claude-flow@alpha hooks notify --message "Edge deployment: [regions], Functions: [count], Latency target: <50ms globally"
 ```
 
 ## 🗣️ LOCALIZATION AND I18N
@@ -298,7 +298,7 @@ npx claude-flow@alpha hooks notification --message "Edge deployment: [regions], 
 ```bash
 # Cross-region synchronization
 npx claude-flow@alpha hooks pre-task --description "Synchronizing deployments across 8 regions"
-npx claude-flow@alpha hooks notification --message "Region sync: [regions], Latency: [metrics], Status: [health]"
+npx claude-flow@alpha hooks notify --message "Region sync: [regions], Latency: [metrics], Status: [health]"
 ```
 
 ### Cultural Adaptations

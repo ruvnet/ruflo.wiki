@@ -6,6 +6,33 @@ Claude Flow provides comprehensive GitHub integration through 13 specialized age
 
 The GitHub integration suite transforms repository management from manual processes to automated workflows, enabling teams to focus on code quality while the swarm handles operational tasks.
 
+## 🎉 NEW: GitHub-Enhanced Hooks
+
+Claude Flow v2.0.0 introduces **automatic GitHub releases** for every checkpoint in your development workflow:
+
+### Quick Start
+```bash
+# Standard init (local checkpoints only)
+npx claude-flow@alpha init
+
+# GitHub-enhanced init (automatic releases)
+npx claude-flow@alpha github init
+```
+
+### Key Features
+- 📝 **Automatic Releases**: Every file edit creates a GitHub release
+- 🎯 **Task Checkpoints**: Releases with full task context
+- 📊 **Session Summaries**: Comprehensive end-of-session releases
+- 🤝 **Team Sharing**: Share checkpoints via GitHub releases
+
+### Benefits
+- Never lose work with automatic checkpointing
+- Easy rollback to any previous state
+- Team collaboration through shared checkpoints
+- Complete audit trail of all changes
+
+> 📚 **Full Documentation**: See [GitHub Hooks](GitHub-Hooks) for complete setup and usage guide
+
 ## GitHub Agents
 
 ### Core Management Agents

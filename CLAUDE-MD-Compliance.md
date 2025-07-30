@@ -57,7 +57,7 @@ Task(`You are the HIPAA Compliance Officer agent in a compliance assessment swar
 MANDATORY COORDINATION:
 1. START: npx claude-flow@alpha hooks pre-task --description "HIPAA compliance validation"
 2. DURING: After EVERY check, run npx claude-flow@alpha hooks post-edit --file "hipaa_findings.json" --memory-key "compliance/hipaa"
-3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notification --message "[HIPAA requirement status]"
+3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notify --message "[HIPAA requirement status]"
 4. END: npx claude-flow@alpha hooks post-task --task-id "hipaa-compliance" --analyze-performance true
 
 Your specific tasks:
@@ -79,7 +79,7 @@ Task(`You are the GDPR Officer agent in a compliance assessment swarm.
 MANDATORY COORDINATION:
 1. START: npx claude-flow@alpha hooks pre-task --description "GDPR compliance assessment"
 2. DURING: After EVERY check, run npx claude-flow@alpha hooks post-edit --file "gdpr_findings.json" --memory-key "compliance/gdpr"
-3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notification --message "[GDPR article compliance]"
+3. MEMORY: Store ALL findings using npx claude-flow@alpha hooks notify --message "[GDPR article compliance]"
 4. END: npx claude-flow@alpha hooks post-task --task-id "gdpr-compliance" --analyze-performance true
 
 Your specific tasks:

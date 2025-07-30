@@ -119,7 +119,7 @@ def setup_tensorflow_environment():
 @cf.post_edit("*.py")
 def validate_tensorflow_code():
     """Validate TensorFlow code after each edit"""
-    cf.hooks.notification("TensorFlow model updated - validating architecture")
+    cf.hooks.notify("TensorFlow model updated - validating architecture")
     # Run model validation
 ```
 
@@ -144,7 +144,7 @@ def setup_distributed_training():
 def log_training_metrics():
     """Log training metrics after each epoch"""
     metrics = cf.memory.retrieve("training_metrics")
-    cf.hooks.notification(f"Epoch completed - Loss: {metrics['loss']}")
+    cf.hooks.notify(f"Epoch completed - Loss: {metrics['loss']}")
 ```
 
 ## 🔄 ML WORKFLOW ORCHESTRATION
@@ -200,20 +200,20 @@ class DistributedTrainingCoordinator:
     def setup_training(self):
         """Coordinate distributed training setup"""
         cf.memory.store("training_status", "initializing")
-        cf.hooks.notification("Starting distributed training coordination")
+        cf.hooks.notify("Starting distributed training coordination")
         
     @cf.during_task("training_step")
     def monitor_training(self, step, metrics):
         """Monitor training progress across workers"""
         cf.memory.store(f"step_{step}_metrics", metrics)
         if step % 100 == 0:
-            cf.hooks.notification(f"Training step {step} - Loss: {metrics['loss']}")
+            cf.hooks.notify(f"Training step {step} - Loss: {metrics['loss']}")
             
     @cf.post_task("training_complete")
     def finalize_training(self):
         """Finalize and store trained model"""
         cf.memory.store("training_status", "completed")
-        cf.hooks.notification("Training completed - model saved to registry")
+        cf.hooks.notify("Training completed - model saved to registry")
 ```
 
 ## 🔍 MODEL EVALUATION & VALIDATION
@@ -247,14 +247,14 @@ class ModelValidationAgent:
             results[metric] = self.compute_metric(metric)
             
         cf.memory.store("validation_results", results)
-        cf.hooks.notification(f"Validation complete - Results: {results}")
+        cf.hooks.notify(f"Validation complete - Results: {results}")
         
     @cf.post_task("bias_detection")
     def detect_bias(self):
         """Detect model bias across different groups"""
         bias_results = self.analyze_fairness()
         cf.memory.store("bias_analysis", bias_results)
-        cf.hooks.notification(f"Bias analysis complete: {bias_results}")
+        cf.hooks.notify(f"Bias analysis complete: {bias_results}")
 ```
 
 ## 🚀 MLOPS DEPLOYMENT COORDINATION
@@ -296,16 +296,16 @@ class MLOpsCoordinator:
         model_metrics = cf.memory.retrieve("validation_results")
         if model_metrics["accuracy"] > 0.85:
             cf.memory.store("deployment_approved", True)
-            cf.hooks.notification("Model approved for deployment")
+            cf.hooks.notify("Model approved for deployment")
         else:
-            cf.hooks.notification("Model failed validation threshold")
+            cf.hooks.notify("Model failed validation threshold")
             
     @cf.during_task("kubernetes_deployment")
     def monitor_deployment(self):
         """Monitor Kubernetes deployment progress"""
         deployment_status = self.check_k8s_status()
         cf.memory.store("k8s_deployment_status", deployment_status)
-        cf.hooks.notification(f"K8s deployment status: {deployment_status}")
+        cf.hooks.notify(f"K8s deployment status: {deployment_status}")
         
     @cf.post_task("deployment_complete")
     def setup_monitoring(self):
@@ -316,7 +316,7 @@ class MLOpsCoordinator:
             "alert_thresholds": {"latency": 100, "accuracy": 0.8}
         }
         cf.memory.store("monitoring_config", monitoring_config)
-        cf.hooks.notification("Monitoring setup complete")
+        cf.hooks.notify("Monitoring setup complete")
 ```
 
 ## 📊 DATA SCIENCE EXPERIMENT TRACKING
@@ -337,7 +337,7 @@ class ExperimentTracker:
         mlflow.set_experiment(experiment_name)
         run = mlflow.start_run()
         cf.memory.store("mlflow_run_id", run.info.run_id)
-        cf.hooks.notification(f"Started experiment: {experiment_name}")
+        cf.hooks.notify(f"Started experiment: {experiment_name}")
         
     @cf.during_task("log_metrics")
     def log_experiment_metrics(self, metrics, step=None):
@@ -346,7 +346,7 @@ class ExperimentTracker:
             mlflow.log_metric(metric_name, value, step)
             
         cf.memory.store(f"metrics_step_{step}", metrics)
-        cf.hooks.notification(f"Logged metrics: {metrics}")
+        cf.hooks.notify(f"Logged metrics: {metrics}")
         
     @cf.post_task("experiment_complete")
     def finalize_experiment(self):
@@ -360,7 +360,7 @@ class ExperimentTracker:
             "status": "completed",
             "artifacts_logged": True
         })
-        cf.hooks.notification("Experiment completed successfully")
+        cf.hooks.notify("Experiment completed successfully")
 ```
 
 ## 🔐 ML SECURITY & PRIVACY
@@ -385,7 +385,7 @@ class PrivacyCoordinator:
         }
         
         cf.memory.store("privacy_config", privacy_config)
-        cf.hooks.notification("Privacy validation initiated")
+        cf.hooks.notify("Privacy validation initiated")
         
     @cf.during_task("differential_privacy")
     def apply_differential_privacy(self, epsilon=1.0):
@@ -397,7 +397,7 @@ class PrivacyCoordinator:
         }
         
         cf.memory.store("dp_config", dp_config)
-        cf.hooks.notification(f"Differential privacy applied: ε={epsilon}")
+        cf.hooks.notify(f"Differential privacy applied: ε={epsilon}")
         
     @cf.post_task("privacy_audit")
     def conduct_privacy_audit(self):
@@ -410,7 +410,7 @@ class PrivacyCoordinator:
         }
         
         cf.memory.store("privacy_audit", audit_results)
-        cf.hooks.notification("Privacy audit completed")
+        cf.hooks.notify("Privacy audit completed")
 ```
 
 ## 📈 PERFORMANCE MONITORING
@@ -445,7 +445,7 @@ class ModelPerformanceMonitor:
         }
         
         cf.memory.store("monitoring_config", monitoring_config)
-        cf.hooks.notification("Performance monitoring initialized")
+        cf.hooks.notify("Performance monitoring initialized")
         
     @cf.during_task("drift_detection")
     def detect_model_drift(self, new_data):
@@ -457,7 +457,7 @@ class ModelPerformanceMonitor:
         cf.memory.store("current_drift_score", drift_score)
         
         if drift_score > 0.3:
-            cf.hooks.notification(f"ALERT: Model drift detected! Score: {drift_score}")
+            cf.hooks.notify(f"ALERT: Model drift detected! Score: {drift_score}")
         
     @cf.post_task("performance_report")
     def generate_performance_report(self):
@@ -472,7 +472,7 @@ class ModelPerformanceMonitor:
         }
         
         cf.memory.store("performance_report", report)
-        cf.hooks.notification(f"Performance report generated: {report}")
+        cf.hooks.notify(f"Performance report generated: {report}")
 ```
 
 ## 🧪 A/B TESTING FRAMEWORK
@@ -500,7 +500,7 @@ class ABTestingCoordinator:
         }
         
         cf.memory.store("ab_test_config", ab_config)
-        cf.hooks.notification(f"A/B test setup: {test_config['name']}")
+        cf.hooks.notify(f"A/B test setup: {test_config['name']}")
         
     @cf.during_task("traffic_routing")
     def route_traffic(self, user_id):
@@ -536,7 +536,7 @@ class ABTestingCoordinator:
         }
         
         cf.memory.store("ab_test_results", analysis)
-        cf.hooks.notification(f"A/B test analysis complete: {analysis}")
+        cf.hooks.notify(f"A/B test analysis complete: {analysis}")
 ```
 
 ## 🏗️ ML PROJECT STRUCTURE
@@ -605,7 +605,7 @@ class NotebookCoordinator:
         }
         
         cf.memory.store("notebook_config", notebook_config)
-        cf.hooks.notification("Notebook environment configured")
+        cf.hooks.notify("Notebook environment configured")
         
     @cf.during_task("cell_execution")
     def coordinate_cell_execution(self, cell_content, cell_type):
@@ -618,7 +618,7 @@ class NotebookCoordinator:
                 "status": "executed"
             })
             
-            cf.hooks.notification(f"Cell executed: {cell_content[:50]}...")
+            cf.hooks.notify(f"Cell executed: {cell_content[:50]}...")
             
     @cf.post_task("notebook_complete")
     def finalize_notebook(self, notebook_path):
@@ -631,7 +631,7 @@ class NotebookCoordinator:
         }
         
         cf.memory.store("notebook_findings", findings)
-        cf.hooks.notification(f"Notebook analysis complete: {notebook_path}")
+        cf.hooks.notify(f"Notebook analysis complete: {notebook_path}")
 ```
 
 ## 🎯 SPECIALIZED ML WORKFLOWS
@@ -657,7 +657,7 @@ class ComputerVisionCoordinator:
         }
         
         cf.memory.store("cv_config", cv_config)
-        cf.hooks.notification("Computer vision pipeline configured")
+        cf.hooks.notify("Computer vision pipeline configured")
         
     @cf.parallel_task("image_preprocessing")
     def preprocess_images(self, image_batch):
@@ -671,7 +671,7 @@ class ComputerVisionCoordinator:
             processed_images.append(processed)
             
         cf.memory.store("processed_batch", processed_images)
-        cf.hooks.notification(f"Processed {len(processed_images)} images")
+        cf.hooks.notify(f"Processed {len(processed_images)} images")
 ```
 
 ### Natural Language Processing Pipeline:
@@ -695,7 +695,7 @@ class NLPCoordinator:
         }
         
         cf.memory.store("nlp_config", nlp_config)
-        cf.hooks.notification("NLP pipeline configured")
+        cf.hooks.notify("NLP pipeline configured")
         
     @cf.parallel_task("text_preprocessing")
     def preprocess_text(self, text_batch):
@@ -709,7 +709,7 @@ class NLPCoordinator:
             processed_texts.append(processed)
             
         cf.memory.store("processed_text_batch", processed_texts)
-        cf.hooks.notification(f"Processed {len(processed_texts)} texts")
+        cf.hooks.notify(f"Processed {len(processed_texts)} texts")
 ```
 
 ## 🚀 GETTING STARTED

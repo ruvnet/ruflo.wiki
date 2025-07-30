@@ -65,7 +65,7 @@
 ```bash
 # Daily development check-in (run each coding session)
 npx claude-flow@alpha hooks pre-task --description "Daily coding session start" --auto-spawn-agents false
-npx claude-flow@alpha hooks notification --message "Today's focus: [feature/bug/refactor], Time available: [hours], Goals: [specific targets]" --telemetry true
+npx claude-flow@alpha hooks notify --message "Today's focus: [feature/bug/refactor], Time available: [hours], Goals: [specific targets]" --telemetry true
 ```
 
 ### Solo Developer Agent Template
@@ -201,7 +201,7 @@ REMEMBER: You are the entire development team - plan, code, test, and deploy eff
 ```bash
 # Learning session coordination
 npx claude-flow@alpha hooks pre-task --description "Learning new technology/pattern"
-npx claude-flow@alpha hooks notification --message "Learning: [technology], Application: [how it helps project], Time spent: [duration]" --telemetry true
+npx claude-flow@alpha hooks notify --message "Learning: [technology], Application: [how it helps project], Time spent: [duration]" --telemetry true
 npx claude-flow@alpha hooks post-task --task-id "learning_session" --analyze-performance true
 ```
 
