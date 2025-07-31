@@ -81,6 +81,9 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Installation Guide](Installation-Guide)** - Complete setup instructions
 - **[Quick Start](Quick-Start)** - Get up and running in minutes
 - **[Windows Installation](Windows-Installation)** - Windows-specific setup
+- **[Non-Interactive Mode](Non-Interactive-Mode)** - CI/CD and automation guide
+- **[GitHub Actions Integration](GitHub-Actions-Tutorial)** - Automated workflows
+- **[WebSocket Server Guide](WebSocket-Server-Tutorial)** - Headless WebSocket deployment
 
 ### 🧠 Core Concepts
 - **[Hive-Mind Intelligence](Hive-Mind-Intelligence)** - Understanding AI coordination
