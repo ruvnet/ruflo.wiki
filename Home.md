@@ -102,6 +102,7 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Workflow Orchestration](Workflow-Orchestration)** - Complex task coordination
 - **[Automation Commands (NEW!)](Automation-Commands)** - Intelligent workflow automation with MLE-STAR
 - **[Stream Chaining (NEW!)](Stream-Chaining)** - Real-time agent output piping and coordination
+- **[Stream Chaining Technical Details](Stream-Chaining-Technical)** - Deep dive into stream-json implementation
 - **[MLE-STAR Workflow (NEW!)](MLE-STAR-Workflow)** - Machine Learning Engineering via Search and Targeted Refinement
 
 ### 🛠️ Development
