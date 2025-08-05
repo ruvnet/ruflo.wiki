@@ -19,6 +19,8 @@
 
 - **🤖 64 Specialized AI Agents**: Complete agent ecosystem across 16 categories
 - **🐝 Hive-Mind Intelligence**: Queen-led AI coordination with specialized worker agents
+- **✨ NEW: Intelligent Automation**: MLE-STAR workflow engine with smart agent spawning
+- **🔗 NEW: Stream-JSON Chaining**: Real-time agent-to-agent output piping for seamless coordination
 - **🧠 Neural Networks**: 27+ cognitive models with WASM SIMD acceleration
 - **🔧 87 MCP Tools**: Comprehensive toolkit for swarm orchestration, memory, and automation
 - **🔄 Dynamic Agent Architecture (DAA)**: Self-organizing agents with fault tolerance
@@ -98,6 +100,9 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[GitHub Integration](GitHub-Integration)** - Repository management automation
 - **[GitHub Hooks (NEW!)](GitHub-Hooks)** - Automatic checkpoint releases & team collaboration
 - **[Workflow Orchestration](Workflow-Orchestration)** - Complex task coordination
+- **[Automation Commands (NEW!)](Automation-Commands)** - Intelligent workflow automation with MLE-STAR
+- **[Stream Chaining (NEW!)](Stream-Chaining)** - Real-time agent output piping and coordination
+- **[MLE-STAR Workflow (NEW!)](MLE-STAR-Workflow)** - Machine Learning Engineering via Search and Targeted Refinement
 
 ### 🛠️ Development
 - **[SPARC Methodology](SPARC-Methodology)** - Test-driven development patterns
@@ -139,6 +144,14 @@ claude-flow sparc run dev "build user authentication"
 
 # Execute with full orchestration
 claude-flow orchestrate "create REST API with tests" --agents 8 --parallel
+
+# NEW! Intelligent Automation Commands
+claude-flow automation mle-star --dataset data.csv --target label --claude
+claude-flow automation auto-agent --task-complexity enterprise
+claude-flow automation run-workflow workflow.json --claude --non-interactive
+
+# NEW! Stream Chaining (Agent-to-Agent Piping)
+claude-flow automation mle-star --dataset data.csv --target price --claude --output-format stream-json
 ```
 
 ---
