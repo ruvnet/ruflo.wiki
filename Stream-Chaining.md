@@ -333,20 +333,15 @@ claude-flow automation mle-star --dataset data.csv --target price --claude --ver
 ```
 
 ### Chain Status Monitoring
-```bash
-# Monitor active chains
-claude-flow automation status --show-chains
+Stream chaining status can be monitored through the standard automation commands:
 
-# Output:
-🔗 Active Stream Chains:
-├── Chain 1: search_agent → foundation_agent → refinement_agent
-│   ├── Status: Running (Phase 2/3)
-│   ├── Data Flow: 2.3MB transferred
-│   └── Latency: 145ms average
-└── Chain 2: ensemble_agent → validation_agent  
-    ├── Status: Completed
-    ├── Data Flow: 890KB transferred
-    └── Duration: 3m 22s
+```bash
+# Check if chaining is enabled in MLE-STAR
+claude-flow automation mle-star --dataset data.csv --target price --claude --verbose
+
+# During execution, you'll see chaining indicators like:
+🔗 Stream chaining enabled: Agent outputs will be piped to dependent agents
+🔗 Enabling stream chaining from web_search_phase to foundation_building
 ```
 
 ### Common Issues & Solutions
