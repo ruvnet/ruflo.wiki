@@ -3,7 +3,7 @@
 <div align="center">
 
 [![🌟 Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-flow)
-[![📦 Alpha Release](https://img.shields.io/npm/v/claude-flow/alpha?style=for-the-badge&logo=npm&color=orange&label=v2.0.0-alpha.73)](https://www.npmjs.com/package/claude-flow/v/alpha)
+[![📦 Alpha Release](https://img.shields.io/npm/v/claude-flow/alpha?style=for-the-badge&logo=npm&color=orange&label=v2.0.0-alpha.88)](https://www.npmjs.com/package/claude-flow/v/alpha)
 [![⚡ Claude Code](https://img.shields.io/badge/Claude%20Code-Optimized-green?style=for-the-badge&logo=anthropic)](https://github.com/ruvnet/claude-flow)
 [![🏛️ Agentics Foundation](https://img.shields.io/badge/Agentics-Foundation-crimson?style=for-the-badge&logo=openai)](https://discord.agentics.org)
 
@@ -28,11 +28,12 @@
 - **🪝 Advanced Hooks System**: Automated workflows with pre/post operation hooks
 - **📊 GitHub Integration**: 13 specialized agents for repository management
 - **🎉 NEW: GitHub-Enhanced Init**: Automatic GitHub releases for all checkpoints
+- **📈 NEW: Benchmark System**: Comprehensive performance testing with swarm-bench CLI
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
 
 ## 🤖 **Complete Agent System (64 Specialized Agents)**
 
-Claude-Flow Alpha.73 includes a comprehensive agent system with **64 specialized AI agents** across **16 categories**, providing unparalleled development capabilities:
+Claude-Flow Alpha.88 includes a comprehensive agent system with **64 specialized AI agents** across **16 categories**, providing unparalleled development capabilities:
 
 ### 📚 **Agent Documentation**
 - **[Agent System Overview](Agent-System-Overview)** - Complete catalog of all 64 agents with descriptions
@@ -103,6 +104,7 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Automation Commands (NEW!)](Automation-Commands)** - Intelligent workflow automation with MLE-STAR
 - **[Stream Chaining (NEW!)](Stream-Chaining)** - Real-time agent output piping and coordination with technical implementation details
 - **[MLE-STAR Workflow (NEW!)](MLE-STAR-Workflow)** - Machine Learning Engineering via Search and Targeted Refinement
+- **[Benchmark System (NEW!)](Benchmark-System)** - Comprehensive performance testing and analysis with swarm-bench CLI
 
 ### 🛠️ Development
 - **[SPARC Methodology](SPARC-Methodology)** - Test-driven development patterns
@@ -152,10 +154,15 @@ claude-flow automation run-workflow workflow.json --claude --non-interactive
 
 # NEW! Stream Chaining (Agent-to-Agent Piping)
 claude-flow automation mle-star --dataset data.csv --target price --claude --output-format stream-json
+
+# NEW! Benchmarking Commands
+swarm-bench run "Build REST API" --strategy development --max-agents 6
+swarm-bench real swarm "Create auth system" --mode hierarchical --parallel
+swarm-bench real sparc coder "Implement feature" --timeout 60
 ```
 
 ---
 
 > 🔥 **Revolutionary AI Coordination**: Build faster, smarter, and more efficiently with AI-powered development orchestration
 
-**Latest Version**: v2.0.0-alpha.73 | **License**: MIT | **Node.js**: 18+ Required
+**Latest Version**: v2.0.0-alpha.88 | **License**: MIT | **Node.js**: 18+ Required
