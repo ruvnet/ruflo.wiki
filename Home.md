@@ -104,7 +104,11 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Automation Commands (NEW!)](Automation-Commands)** - Intelligent workflow automation with MLE-STAR
 - **[Stream Chaining (NEW!)](Stream-Chaining)** - Real-time agent output piping and coordination with technical implementation details
 - **[MLE-STAR Workflow (NEW!)](MLE-STAR-Workflow)** - Machine Learning Engineering via Search and Targeted Refinement
-- **[Benchmark System (NEW!)](Benchmark-System)** - Comprehensive performance testing and analysis with swarm-bench CLI
+
+### 📊 Performance & Benchmarking
+- **[Benchmark System](Benchmark-System)** - Complete benchmarking framework with swarm-bench CLI
+- **[SWE-bench Evaluation (NEW!)](SWE-Bench-Evaluation)** - Official software engineering benchmark integration
+- **[Performance Benchmarking (NEW!)](Performance-Benchmarking)** - Advanced performance testing and optimization
 
 ### 🛠️ Development
 - **[SPARC Methodology](SPARC-Methodology)** - Test-driven development patterns
@@ -157,8 +161,13 @@ claude-flow automation mle-star --dataset data.csv --target price --claude --out
 
 # NEW! Benchmarking Commands
 swarm-bench run "Build REST API" --strategy development --max-agents 6
-swarm-bench real swarm "Create auth system" --mode hierarchical --parallel
-swarm-bench real sparc coder "Implement feature" --timeout 60
+swarm-bench swarm "Create auth system" --mode hierarchical --parallel
+swarm-bench sparc coder "Implement feature" --timeout 60
+
+# NEW! SWE-bench Integration (Official software engineering benchmark)
+swarm-bench swe-bench official --limit 10    # Test with 10 instances
+swarm-bench swe-bench multi-mode --instances 5  # Compare all modes
+swarm-bench swe-bench official --lite        # Full evaluation (300 instances)
 ```
 
 ---

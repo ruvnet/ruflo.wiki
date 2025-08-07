@@ -613,6 +613,13 @@ print(f"Significant difference: {results.is_significant}")
 
 ## 🔗 Related Documentation
 
+### Benchmarking Guides
+- **[SWE-bench Evaluation](SWE-Bench-Evaluation)** - Official software engineering benchmark
+- **[Performance Benchmarking](Performance-Benchmarking)** - Comprehensive performance testing guide
+- [Agent Performance Analysis](Agent-Categories) - Understanding agent efficiency
+- [Multi-Mode Comparison](Workflow-Orchestration) - Comparing execution strategies
+
+### Core System Documentation  
 - [Swarm Orchestration](Workflow-Orchestration)
 - [Agent System Overview](Agent-System-Overview)
 - [SPARC Methodology](SPARC-Methodology)
