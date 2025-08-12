@@ -17,6 +17,8 @@
 
 ### 🎯 **Key Features**
 
+- **🔍 NEW: Truth Verification System**: Mandatory verification with 0.95 accuracy threshold
+- **👥 NEW: Pair Programming Mode**: Real-time collaborative development with continuous validation
 - **🤖 64 Specialized AI Agents**: Complete agent ecosystem across 16 categories
 - **🐝 Hive-Mind Intelligence**: Queen-led AI coordination with specialized worker agents
 - **✨ NEW: Intelligent Automation**: MLE-STAR workflow engine with smart agent spawning
@@ -30,6 +32,39 @@
 - **🎉 NEW: GitHub-Enhanced Init**: Automatic GitHub releases for all checkpoints
 - **📈 NEW: Benchmark System**: Comprehensive performance testing with swarm-bench CLI
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
+
+## 🔍 **Truth Verification & Pair Programming**
+
+### **Verification-First Development**
+Claude-Flow now enforces **"truth is enforced, not assumed"** with mandatory verification:
+
+```bash
+# Initialize project with verification
+npx claude-flow@alpha init --verify  # Truth verification mode
+npx claude-flow@alpha init --pair    # Pair programming mode
+npx claude-flow@alpha init --verify --pair  # Combined mode
+
+# Run verification system
+npx claude-flow@alpha verify init strict     # 0.95 threshold, auto-rollback
+npx claude-flow@alpha verify status          # Check system status
+
+# Run verification
+npx claude-flow@alpha verify verify task-123 --agent coder
+npx claude-flow@alpha truth                  # View truth scores
+
+# Pair programming with real-time verification
+npx claude-flow@alpha pair --start           # Start collaborative session
+```
+
+**Key Verification Features:**
+- ✅ **0.95 Truth Threshold**: 95% accuracy required for production
+- 🔄 **Auto-Rollback**: Automatic recovery from verification failures
+- 🔒 **Byzantine Fault Tolerance**: Protection against incorrect agents
+- 📊 **Real-time Monitoring**: Continuous validation and feedback
+- 🤝 **Pair Programming**: Human + AI collaborative development
+
+📚 **[Truth Verification System Documentation →](Truth-Verification-System)**
+📚 **[Pair Programming System Documentation →](Pair-Programming-System)**
 
 ## 🤖 **Complete Agent System (64 Specialized Agents)**
 
@@ -83,6 +118,7 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 ### 🚀 Getting Started
 - **[Installation Guide](Installation-Guide)** - Complete setup instructions
 - **[Quick Start](Quick-Start)** - Get up and running in minutes
+- **[Init Commands](Init-Commands)** - Project initialization options and configurations
 - **[Windows Installation](Windows-Installation)** - Windows-specific setup
 - **[Non-Interactive Mode](Non-Interactive-Mode)** - CI/CD and automation guide
 - **[GitHub Actions Integration](GitHub-Actions-Tutorial)** - Automated workflows
@@ -96,6 +132,8 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 - **[Hooks System](Hooks-System)** - Automated workflow orchestration
 
 ### ⚡ Advanced Features
+- **[Truth Verification System](Truth-Verification-System)** 🔍 - Mandatory verification with 0.95 truth threshold
+- **[Pair Programming System](Pair-Programming-System)** 👥 - Real-time collaborative development with AI
 - **[Neural Networks](Neural-Networks)** - AI pattern recognition and learning
 - **[MCP Tools](MCP-Tools)** - Complete tool reference (87 tools)
 - **[GitHub Integration](GitHub-Integration)** - Repository management automation
