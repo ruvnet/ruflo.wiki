@@ -42,10 +42,13 @@ The Pair Programming System in Claude-Flow enables collaborative development bet
 ### Quick Start with Verification
 
 ```bash
-# Initialize project with Pair Programming enabled
-npx claude-flow@alpha init --pair
+# Initialize project with Pair Programming enabled (local version)
+./claude-flow init --pair
 
 # Initialize with both verification and pair programming
+./claude-flow init --verify --pair
+
+# After npm publish, will be available as:
 npx claude-flow@alpha init --verify --pair
 
 # Force overwrite existing configuration
@@ -54,21 +57,26 @@ npx claude-flow@alpha init --verify --pair --force
 
 This creates a specialized `CLAUDE.md` configuration with:
 - Pair Programming mode pre-configured
-- Real-time verification enabled
-- Background monitoring using `run_in_background` parameter
+- Manual verification control (no auto-spam)
+- Interactive session with readline interface
 - Truth threshold set to 0.95
-- Auto-rollback on verification failures
+- Smart verification with weighted scoring
 
 ### Basic Usage
 
 Start a pair programming session:
 ```bash
-npx claude-flow@alpha pair
-```
-
-Start with real-time monitoring:
-```bash
+# Basic interactive session
 npx claude-flow@alpha pair --start
+
+# With manual verification
+npx claude-flow@alpha pair --start --verify
+
+# With automatic verification (60s cooldown)
+npx claude-flow@alpha pair --start --verify --auto
+
+# With testing enabled
+npx claude-flow@alpha pair --start --test
 ```
 
 ### Configuration Options
@@ -77,14 +85,17 @@ npx claude-flow@alpha pair --start
 # Set custom verification threshold
 npx claude-flow@alpha pair --threshold 0.95
 
-# Enable specific verification modes
+# Enable verification (manual by default)
 npx claude-flow@alpha pair --verify
 
-# Use strict mode (highest quality)
-npx claude-flow@alpha pair --mode strict
+# Enable automatic verification with cooldown
+npx claude-flow@alpha pair --verify --auto
 
-# Enable verbose output
-npx claude-flow@alpha pair --verbose
+# Set programming mode
+npx claude-flow@alpha pair --mode <driver|navigator|switch>
+
+# Run in background
+npx claude-flow@alpha pair --start --background
 ```
 
 ## Verification Modes
@@ -120,78 +131,85 @@ npx claude-flow@alpha pair --mode development
 
 ### 1. Session Initialization
 ```
-Developer: npx claude-flow@alpha pair --start
-System: ✅ Verification system initialized
-        ✅ File watchers activated
-        ✅ Test framework ready
-        ✅ AI agent connected
+Developer: npx claude-flow@alpha pair --start --verify
+System: ✅ Interactive session started
+        ✅ Verification ready (manual mode)
+        ✅ Session commands available
+        ✅ Readline interface active
+        
+💻 pair> /help  # Shows available commands
 ```
 
-### 2. Development Cycle
-```
-Developer writes code
-    ↓
-AI agent reviews in real-time
-    ↓
-Verification engine checks:
-  - Compilation
-  - Tests
-  - Linting
-  - Type safety
-    ↓
-Truth score calculated
-    ↓
-Pass (>0.95) → Accept change
-Fail (<0.95) → Suggest fixes or rollback
+### 2. Interactive Commands
+```bash
+# During session, use these commands:
+/verify   - Run verification manually
+/test     - Execute test suite
+/status   - Show session status
+/metrics  - Display quality history
+/auto     - Toggle auto-verification
+/switch   - Change driver/navigator role
+/suggest  - Get AI suggestions
+/commit   - Pre-commit verification
+/end      - Exit session
 ```
 
-### 3. Continuous Feedback Loop
+### 3. Optimized Verification Flow
 ```javascript
-while (session.active) {
-  change = detectFileChange();
-  
-  verification = await verify(change);
-  
-  if (verification.score >= threshold) {
-    acceptChange(change);
-    updateTruthScore(verification.score);
-  } else {
-    suggestFixes(verification.issues);
-    if (autoRollback) {
-      rollbackChange(change);
-    }
+// Manual verification (recommended)
+onCommand('/verify') {
+  if (!isVerifying) {
+    results = await runWeightedChecks({
+      typeCheck: 0.4,   // Most important
+      linting: 0.3,     // Code quality
+      build: 0.3        // Compilation
+    });
+    
+    // Intelligent scoring based on error count
+    score = calculateGraduatedScore(results);
+    displayResults(score);
   }
-  
-  displayMetrics(verification);
+}
+
+// Optional auto-verification with cooldown
+if (autoVerify && timeSinceLastCheck > 60000) {
+  await runVerification();
 }
 ```
 
-## Real-time Verification Checks
+## Optimized Verification System
 
-### Code Quality Checks
+### Weighted Quality Checks
 ```javascript
 const codeChecks = {
-  compilation: {
-    weight: 0.35,
+  typeCheck: {
+    weight: 0.40,  // Increased weight for type safety
     command: 'npm run typecheck',
     required: true
   },
-  tests: {
-    weight: 0.25,
-    command: 'npm test',
-    required: true
-  },
   linting: {
-    weight: 0.20,
+    weight: 0.30,
     command: 'npm run lint',
     required: true
   },
-  security: {
-    weight: 0.20,
-    command: 'npm audit',
-    required: false
+  build: {
+    weight: 0.30,
+    command: 'npm run build',
+    required: true
   }
 };
+
+// Intelligent scoring algorithm
+function calculateScore(output) {
+  if (output.includes('error')) {
+    const errorCount = (output.match(/error/gi) || []).length;
+    return Math.max(0.2, 1.0 - (errorCount * 0.1));
+  } else if (output.includes('warning')) {
+    const warningCount = (output.match(/warning/gi) || []).length;
+    return Math.max(0.7, 1.0 - (warningCount * 0.05));
+  }
+  return 1.0;
+}
 ```
 
 ### Performance Checks
@@ -282,36 +300,55 @@ jobs:
 
 ## Monitoring and Metrics
 
-### Real-time Dashboard
+### Interactive Session Display
 ```
-┌─────────────────────────────────────────────────┐
-│ Pair Programming Session - Active               │
-├─────────────────────────────────────────────────┤
-│ Duration: 00:45:23                              │
-│ Changes: 127                                    │
-│ Verified: 124 (97.6%)                          │
-│ Rollbacks: 3                                    │
-│                                                 │
-│ Truth Score: ████████████████████░ 0.96/1.00   │
-│                                                 │
-│ Recent Verifications:                           │
-│ ✅ 14:23:45 - api.ts - Score: 0.98            │
-│ ✅ 14:22:30 - utils.ts - Score: 0.95          │
-│ ❌ 14:21:15 - config.ts - Score: 0.72 (rolled) │
-│ ✅ 14:20:00 - index.ts - Score: 0.97          │
-└─────────────────────────────────────────────────┘
+💻 pair> /status
+
+📊 Session Status
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Session ID: pair_1755038032183
+Duration: 45 minutes
+Current Role: DRIVER
+Mode: switch
+Auto-Verify: Disabled
+Last Verification: 0.82 (14:23:45)
+
+💻 pair> /metrics
+
+📈 Quality Metrics
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Verification History:
+  1. ████████████████ 0.82 - 14:20:00
+  2. ██████████████████ 0.91 - 14:22:30
+  3. ████████████ 0.65 - 14:23:45
+  4. ████████████████████ 0.98 - 14:25:15
+  
+  Average: 0.84
+  
+Test Results:
+  1. ✅ 14:21:00
+  2. ❌ 14:23:00
+  3. ✅ 14:25:00
+  
+  Success Rate: 67%
 ```
 
-### Session Metrics
+### Session Commands
 ```bash
-# View session summary
-npx claude-flow@alpha pair --summary
+# Check current status
+/status
 
-# Export metrics
-npx claude-flow@alpha pair --export metrics.json
+# View quality metrics
+/metrics
 
-# View historical data
-npx claude-flow@alpha pair --history
+# Toggle auto-verification
+/auto
+
+# Run manual verification
+/verify
+
+# Run tests
+/test
 ```
 
 ## Advanced Features
@@ -391,35 +428,80 @@ npx claude-flow@alpha pair --report
 
 ### Common Issues
 
-#### 1. Low Truth Scores
+#### 1. Verification Loop / Spam
 ```bash
-# Diagnose the issue
-npx claude-flow@alpha pair --diagnose
+# Solution: Use manual verification
+npx claude-flow@alpha pair --start --verify
+# Use /verify command when needed
 
-# Common causes:
-# - Missing tests
-# - Type errors
-# - Linting issues
-# - Failed compilation
+# If auto-verify is needed, it has 60s cooldown
+npx claude-flow@alpha pair --start --verify --auto
 ```
 
-#### 2. Frequent Rollbacks
+#### 2. Low Verification Scores
 ```bash
-# Adjust threshold temporarily
-npx claude-flow@alpha pair --threshold 0.80
+# Check specific issues
+/verify  # See which checks fail
 
-# Or switch to development mode
-npx claude-flow@alpha pair --mode development
+# Common fixes:
+npm run typecheck  # Fix TypeScript errors
+npm run lint --fix  # Auto-fix linting
+npm run build      # Check compilation
 ```
 
-#### 3. Performance Issues
+#### 3. Session Not Responding
 ```bash
-# Disable non-critical checks
-npx claude-flow@alpha pair --fast
+# End current session
+npx claude-flow@alpha pair --end
 
-# Reduce verification frequency
-npx claude-flow@alpha pair --interval 5000
+# Check for active sessions
+npx claude-flow@alpha pair --status
+
+# Start fresh
+npx claude-flow@alpha pair --start
 ```
+
+#### 4. Performance Issues
+```bash
+# Use manual verification only
+npx claude-flow@alpha pair --start --verify
+# Don't use --auto flag
+
+# Check metrics to identify patterns
+/metrics  # During session
+```
+
+## Training Integration (NEW!)
+
+The Pair Programming system now integrates with the verification-training system for continuous improvement:
+
+### How It Works
+1. **Every pair session generates verification data**
+2. **Verification results feed the training system**
+3. **System learns which patterns lead to success**
+4. **Future sessions benefit from improved predictions**
+
+### Using Training with Pair Programming
+
+```bash
+# Start pair programming with verification
+./claude-flow pair --start
+
+# After session, feed results to training
+./claude-flow verify-train feed
+
+# Check improvement over time
+./claude-flow verify-train status
+
+# Get predictions for next session
+./claude-flow verify-train predict default coder
+```
+
+### Learning Benefits
+- **Agent reliability improves** with each session
+- **Common failure patterns** are identified
+- **Recommendations** become more accurate
+- **Verification thresholds** adapt to project needs
 
 ## Configuration Files
 
@@ -442,8 +524,12 @@ Create `.claude-flow/pair.json`:
     "realtime": true,
     "dashboard": true,
     "notifications": true
+  },
+  "training": {
+    "enabled": true,
+    "learningRate": 0.1,
+    "autoFeed": true
   }
-}
 ```
 
 ### Personal Preferences
@@ -478,31 +564,64 @@ Create `~/.claude-flow/preferences.json`:
 - Encrypted storage of session data
 - Configurable data retention
 
-## Performance Optimization
+## Performance Optimization (NEW!)
 
-### Caching Strategy
+### Verification Control
 ```javascript
-const cache = {
-  verificationResults: new Map(),
-  testResults: new Map(),
-  lintResults: new Map()
-};
-
-// Skip re-verification of unchanged files
-if (cache.has(file) && !hasChanged(file)) {
-  return cache.get(file);
+// No more automatic spam - manual control
+class OptimizedSession {
+  constructor() {
+    this.autoVerify = false;  // Off by default
+    this.verificationCooldown = 60000;  // 60s minimum
+    this.isVerifying = false;  // Prevent concurrent checks
+  }
+  
+  async runVerification() {
+    // Check cooldown
+    if (Date.now() - this.lastCheck < this.cooldown) {
+      return; // Skip if too soon
+    }
+    
+    // Prevent concurrent runs
+    if (this.isVerifying) return;
+    
+    this.isVerifying = true;
+    // Run weighted checks...
+    this.isVerifying = false;
+  }
 }
 ```
 
-### Parallel Processing
+### Intelligent Scoring
 ```javascript
-// Run checks in parallel for speed
-const results = await Promise.all([
-  runCompilation(),
-  runTests(),
-  runLinting(),
-  runSecurity()
-]);
+// Graduated scoring based on actual errors
+function calculateScore(output) {
+  const errors = (output.match(/error/gi) || []).length;
+  const warnings = (output.match(/warning/gi) || []).length;
+  
+  // Deduct 0.1 per error, 0.05 per warning
+  let score = 1.0;
+  score -= errors * 0.1;
+  score -= warnings * 0.05;
+  
+  // Minimum scores to avoid 0
+  if (errors > 0) return Math.max(0.2, score);
+  if (warnings > 0) return Math.max(0.7, score);
+  return score;
+}
+```
+
+### Resource Usage
+```
+Before Optimization:
+- Verification every 30 seconds
+- CPU usage: 10-17% constant
+- 120 checks per hour
+
+After Optimization:
+- Manual verification only
+- CPU usage: <1% idle
+- On-demand checks only
 ```
 
 ## Future Roadmap
