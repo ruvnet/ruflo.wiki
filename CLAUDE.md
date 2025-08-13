@@ -775,6 +775,45 @@ Agent Activity:
 └── 🟢 coordinator: Monitoring progress...
 ```
 
+## 📊 NEW: Token Tracking & Telemetry System
+
+### ✅ Real Token Tracking Confirmed Working (Alpha-89)
+
+Claude Flow now includes **REAL** token tracking that captures actual Claude API usage:
+
+**Quick Setup:**
+```bash
+# Enable telemetry
+./claude-flow analysis setup-telemetry
+
+# Non-interactive mode with token tracking
+./claude-flow swarm "task" --non-interactive
+
+# View usage report
+./claude-flow analysis token-usage --breakdown --cost-analysis
+
+# Real-time monitoring
+./claude-flow analysis claude-monitor
+```
+
+**Confirmed Working Examples:**
+- ✅ **Non-Interactive Mode**: Full telemetry with real token data
+- ✅ **Hybrid Mode**: `--claude --non-interactive` shows API responses with tokens
+- ✅ **Cost Analysis**: Real-time Claude 3 Opus/Sonnet/Haiku pricing
+- ✅ **Session Monitoring**: Live token usage tracking
+
+**API Response Example (Real Data):**
+```json
+"usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 30310,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1
+}
+```
+
+📖 **Full Documentation**: [Token-Tracking-Telemetry.md](Token-Tracking-Telemetry.md)
+
 ## 📝 CRITICAL: TODOWRITE AND TASK TOOL BATCHING
 
 ### 🚨 MANDATORY BATCHING RULES FOR TODOS AND TASKS

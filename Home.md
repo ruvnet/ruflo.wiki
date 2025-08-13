@@ -19,6 +19,7 @@
 
 - **🔍 NEW: Truth Verification System**: Mandatory verification with 0.95 accuracy threshold
 - **👥 NEW: Pair Programming Mode**: Real-time collaborative development with continuous validation
+- **🧠 NEW: Training Pipeline**: Machine learning system that improves agent performance over time
 - **🤖 64 Specialized AI Agents**: Complete agent ecosystem across 16 categories
 - **🐝 Hive-Mind Intelligence**: Queen-led AI coordination with specialized worker agents
 - **✨ NEW: Intelligent Automation**: MLE-STAR workflow engine with smart agent spawning
@@ -134,6 +135,8 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 ### ⚡ Advanced Features
 - **[Truth Verification System](Truth-Verification-System)** 🔍 - Mandatory verification with 0.95 truth threshold
 - **[Pair Programming System](Pair-Programming-System)** 👥 - Real-time collaborative development with AI
+- **[Training Pipeline (NEW!)](Training-Pipeline)** 🧠 - Machine learning system for continuous agent improvement
+- **[Verification-Training Integration](Verification-Training-Integration)** 🔄 - How verification feeds training for better predictions
 - **[Neural Networks](Neural-Networks)** - AI pattern recognition and learning
 - **[MCP Tools](MCP-Tools)** - Complete tool reference (87 tools)
 - **[GitHub Integration](GitHub-Integration)** - Repository management automation
@@ -196,6 +199,13 @@ claude-flow automation run-workflow workflow.json --claude --non-interactive
 
 # NEW! Stream Chaining (Agent-to-Agent Piping)
 claude-flow automation mle-star --dataset data.csv --target price --claude --output-format stream-json
+
+# NEW! Training Pipeline Commands
+claude-flow train-pipeline run --complexity medium --iterations 3
+claude-flow train-pipeline status    # View agent performance profiles
+claude-flow train-pipeline validate  # Check current performance metrics
+claude-flow verify-train feed        # Feed verification data to training
+claude-flow verify-train predict default coder  # Predict task outcomes
 
 # NEW! Benchmarking Commands
 swarm-bench run "Build REST API" --strategy development --max-agents 6
