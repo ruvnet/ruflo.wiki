@@ -319,10 +319,15 @@ npx claude-flow@alpha sparc batch "dev,test,deploy" "Optimized pipeline"
 # Check MCP server status
 claude mcp list
 
-# Restart MCP servers
-claude mcp restart claude-flow
-claude mcp restart flow-nexus
-claude mcp restart ruv-swarm
+# Remove and re-add MCP servers
+claude mcp remove claude-flow
+claude mcp remove flow-nexus
+claude mcp remove ruv-swarm
+
+# Re-add MCP servers
+claude mcp add claude-flow npx claude-flow@alpha mcp start
+claude mcp add flow-nexus npx flow-nexus mcp start
+claude mcp add ruv-swarm npx ruv-swarm mcp start
 
 # Re-authenticate Flow Nexus
 mcp__flow-nexus__auth_status()
