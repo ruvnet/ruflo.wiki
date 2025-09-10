@@ -307,7 +307,7 @@ npx claude-flow@alpha hooks post-task --analyze-performance true
 npx claude-flow@alpha hooks session-restore --optimize-memory
 
 # Batch operations for efficiency
-npx claude-flow@alpha sparc batch "dev,test,deploy" "Optimized pipeline"
+npx claude-flow@alpha sparc batch "code,tdd,devops" "Optimized pipeline"
 ```
 
 ## 🔧 Troubleshooting
