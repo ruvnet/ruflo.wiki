@@ -1,0 +1,1 @@
+{"checkpoint": "task-20250910-175830", "task": "npm install -g @anthropic/claude-cli@latest isn't correct, it npm install -g @anthropic-ai/claude-cl", "timestamp": "2025-09-10T17:58:31Z", "commit": "1101edb52f38a82e51c694d3e621f095c648bcde", "github_release": "true"}

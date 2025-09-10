@@ -35,7 +35,7 @@ node --version  # v18.0.0+
 npm --version   # 9.0.0+
 
 # Claude CLI (latest)
-npm install -g @anthropic/claude-cli@latest
+npm install -g @anthropic-ai/claude-cli@latest
 
 # Git for version control
 git --version
