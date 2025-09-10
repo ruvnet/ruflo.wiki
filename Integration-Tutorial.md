@@ -364,8 +364,8 @@ mcp__flow-nexus__sandbox_stop({sandbox_id: "problematic-sandbox"})
 
 #### Slow Agent Spawning
 ```bash
-# Check system resources
-npx claude-flow@alpha hooks system-check
+# Analyze performance metrics
+npx claude-flow@alpha hooks post-task --analyze-performance
 
 # Optimize agent count
 mcp__ruv-swarm__swarm_scale({target_agents: 3})
