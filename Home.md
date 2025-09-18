@@ -51,8 +51,8 @@ npx claude-flow@alpha goal init --force    # Overwrite existing
 ```
 
 #### **What You Get:**
-- **[Neural Module](Neural-Module.md)**: SAFLA self-aware systems with 4-tier memory, 172K+ ops/sec
-- **[Goal Module](Goal-Module.md)**: GOAP planning with A* pathfinding and adaptive replanning
+- **[[Neural Module]]**: SAFLA self-aware systems with 4-tier memory, 172K+ ops/sec
+- **[[Goal Module]]**: GOAP planning with A* pathfinding and adaptive replanning
 - Ready-to-use agents for Claude Code (`@agent-safla-neural`, `@agent-goal-planner`)
 - Complete configuration and documentation
 
