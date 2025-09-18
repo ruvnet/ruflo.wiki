@@ -34,6 +34,28 @@
 - **📈 NEW: Benchmark System**: Comprehensive performance testing with swarm-bench CLI
 - **⚡ Performance**: 84.8% SWE-Bench solve rate, 2.8-4.4x speed improvement
 
+## 🧠 **NEW: Neural & Goal Modules (v2.0.0-alpha.109)**
+
+### **Advanced AI Capabilities Now Available via NPX**
+
+Initialize powerful AI modules with a single command:
+
+```bash
+# Initialize SAFLA Neural Module - Self-learning AI systems
+npx claude-flow@alpha neural init
+npx claude-flow@alpha neural init --force  # Overwrite existing
+
+# Initialize GOAP Goal Module - Intelligent planning systems  
+npx claude-flow@alpha goal init
+npx claude-flow@alpha goal init --force    # Overwrite existing
+```
+
+#### **What You Get:**
+- **[Neural Module](Neural-Module.md)**: SAFLA self-aware systems with 4-tier memory, 172K+ ops/sec
+- **[Goal Module](Goal-Module.md)**: GOAP planning with A* pathfinding and adaptive replanning
+- Ready-to-use agents for Claude Code (`@agent-safla-neural`, `@agent-goal-planner`)
+- Complete configuration and documentation
+
 ## 🔍 **Truth Verification & Pair Programming**
 
 ### **Verification-First Development**
@@ -115,6 +137,10 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 **➡️ [Browse All Templates](CLAUDE-MD-Templates)** - Complete collection with usage guides
 
 ## 📚 **Documentation Navigation**
+
+### 🤖 AI Modules
+- **[Neural Module](Neural-Module.md)** - SAFLA self-learning systems with persistent memory
+- **[Goal Module](Goal-Module.md)** - GOAP intelligent planning with A* pathfinding
 
 ### 🚀 Getting Started
 - **[Installation Guide](Installation-Guide)** - Complete setup instructions
