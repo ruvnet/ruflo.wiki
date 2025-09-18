@@ -1,1 +1,0 @@
-{"checkpoint": "task-20250911-031129", "task": "don't fix anything but tell how thgis works. ### Quick Commands ```bash npx claude-flow@alpha verify", "timestamp": "2025-09-11T03:11:29Z", "commit": "69cee8ce14621db8fe66d6e815f6980436c16806", "github_release": "true"}
