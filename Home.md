@@ -139,8 +139,8 @@ Claude-Flow provides specialized **CLAUDE.md** templates for different project t
 ## 📚 **Documentation Navigation**
 
 ### 🤖 AI Modules
-- **[Neural Module](Neural-Module.md)** - SAFLA self-learning systems with persistent memory
-- **[Goal Module](Goal-Module.md)** - GOAP intelligent planning with A* pathfinding
+- **[[Neural Module]]** - SAFLA self-learning systems with persistent memory
+- **[[Goal Module]]** - GOAP intelligent planning with A* pathfinding
 
 ### 🚀 Getting Started
 - **[Installation Guide](Installation-Guide)** - Complete setup instructions
